@@ -1,0 +1,40 @@
+@page "{id:int}"
+@model Films.Web.Pages.Actors.DetailsModel
+@{
+    ViewData["Title"] = "Actor Details";
+}
+
+<h1>Actor Details</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Name</dt>
+        <dd class="col-sm-10">@Model.Actor?.Name</dd>
+
+        <dt class="col-sm-2">Description</dt>
+        <dd class="col-sm-10">@Model.Actor?.Description</dd>
+
+        <dt class="col-sm-2">Sex</dt>
+        <dd class="col-sm-10">@Model.Actor?.Sex?.Name</dd>
+
+        <dt class="col-sm-2">Created Date</dt>
+        <dd class="col-sm-10">@Model.Actor?.CreatedDate.ToString("g")</dd>
+
+        <dt class="col-sm-2">Created By</dt>
+        <dd class="col-sm-10">@Model.Actor?.CreatedBy</dd>
+
+        @if (Model.Actor?.ModifiedDate != null)
+        {
+            <dt class="col-sm-2">Modified Date</dt>
+            <dd class="col-sm-10">@Model.Actor.ModifiedDate?.ToString("g")</dd>
+
+            <dt class="col-sm-2">Modified By</dt>
+            <dd class="col-sm-10">@Model.Actor?.ModifiedBy</dd>
+        }
+    </dl>
+</div>
+<div>
+    <a asp-page="Edit" asp-route-id="@Model.Actor?.Id" class="btn btn-warning">Edit</a>
+    <a asp-page="Index" class="btn btn-secondary">Back to List</a>
+</div>

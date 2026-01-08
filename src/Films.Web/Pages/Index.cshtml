@@ -1,0 +1,31 @@
+@page
+@model Films.Web.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to Films Application</h1>
+    <p>This is a modern ASP.NET Core 8 application for managing films and actors.</p>
+
+    <div class="row mt-5">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Manage Films</h5>
+                    <p class="card-text">View, create, edit, and delete films in the database.</p>
+                    <a asp-page="/Films/Index" class="btn btn-primary">Go to Films</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Manage Actors</h5>
+                    <p class="card-text">View, create, edit, and delete actors in the database.</p>
+                    <a asp-page="/Actors/Index" class="btn btn-primary">Go to Actors</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
